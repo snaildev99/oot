@@ -1,0 +1,54 @@
+status
+trace 289
+wait 4
+input ZL+X ls 0 32767 for 1
+wait 1
+input ZL ls 0 32767 for 29
+wait 29
+input ZL+A ls 0 32767 for 1
+wait 1
+input ZL ls 0 32767 for 19
+wait 19
+input ZL+X ls 0 32767 for 1
+wait 1
+input ZL ls 0 32767 for 29
+wait 29
+input ZL+A ls 0 32767 for 1
+wait 1
+input ZL ls 0 32767 for 19
+wait 19
+input ZL+X ls 0 32767 for 1
+wait 1
+input ZL ls 0 32767 for 29
+wait 29
+input ZL+A ls 0 32767 for 1
+wait 1
+input ZL ls 0 32767 for 19
+wait 19
+input ZL+X ls 0 32767 for 1
+wait 1
+input ZL ls 0 32767 for 29
+wait 29
+input ZL+A ls 0 32767 for 1
+wait 1
+input ZL ls 0 32767 for 19
+wait 19
+input ZL+X ls 0 32767 for 1
+wait 1
+input ZL ls 0 32767 for 29
+wait 29
+input ZL+A ls 0 32767 for 1
+wait 1
+input ZL ls 0 32767 for 20
+wait 20
+input ZL+X ls 0 32767 for 1
+wait 1
+input ZL ls 0 32767 for 29
+wait 29
+input ZL+A ls 0 32767 for 1
+wait 1
+input ZL ls 0 32767 for 1
+wait 1
+input off
+wait 2
+status

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSC++ · Movement Theory · Ocarina of Time (2026)</title><meta name="description" content="Swap items twice during one pause. Compare the Nut and Slingshot jump-slash cancels.">
+<meta name="author" content="Snail"><meta property="og:title" content="JSC++ · Movement Theory · Ocarina of Time (2026)">
+<meta property="og:description" content="Swap items twice during one pause. Compare the Nut and Slingshot jump-slash cancels."><link rel="canonical" href="https://snaildev99.github.io/oot/jsc/">
+<link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/arc.svg"></head>
+<body><header><a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 55 26" fill="none" stroke-width="2.7"><path d="M1 23 Q17 -18 33 23" stroke="#305599"/><path d="M19 23 Q35 -18 51 23" stroke="#b34428"/><path d="M0 23H54" stroke="currentColor"/></svg>Movement Theory</a>
+<nav><a href="../#techniques">Techniques</a><a href="https://github.com/snaildev99/oot/tree/main/research">Research ↗</a><a href="https://github.com/snaildev99/oot">GitHub ↗</a></nav></header>
+<main><article><a class="return" href="../#techniques">← All techniques</a>
+<p class="kicker">06 &nbsp; / &nbsp; Gym + emulator</p><h1>JSC++</h1><p>Use the <strong>Plus menu</strong> to swap off the Deku Stick and back in one pause. Each successful renewal gives Link another upward push.</p>
+<h2 id="with-deku-nuts">With Deku Nuts</h2>
+<p>Start with the Stick selected on the Items page. During the steady forward chain, hold ZL and open Plus six frames after ZR. Count Plus as frame 0.</p>
+<table>
+<thead>
+<tr>
+<th>Frame</th>
+<th>Input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4, 5, 6</td>
+<td>Down on D-pad, left stick, D-pad</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A to select the Nut</td>
+</tr>
+<tr>
+<td>8, 9, 10</td>
+<td>Up on D-pad, left stick, D-pad</td>
+</tr>
+<tr>
+<td>11</td>
+<td>A to return to the Stick</td>
+</tr>
+<tr>
+<td>14</td>
+<td>B to close</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ZR for the next slash</td>
+</tr>
+</tbody>
+</table>
+<p>The first live update sees the Nut. The next sees the Stick. Closing one frame early or late broke the sequence in the Gym. This is a tool-assisted timing example.</p>
+<h2 id="how-much-faster">How much faster?</h2>
+<p>Five consecutive <strong>27-frame</strong> renewals took 2.25 seconds on the Kokiri Forest emulator replay. The Gym measured <strong>23 frames</strong> with a Slingshot one slot away. The directional quick-menu reference took 45. These intervals include menu time.</p>
+<p>A climbable wall changes the answer. On the ivy test, the five-leap climb beat the fast Slingshot sequence by 20 frames because Link grabbed the vines on the way up.</p>
+
+<div class="end"><a href="https://github.com/snaildev99/oot/blob/main/research/jsc.md">Read the research ↗</a>
+<a href="../actor-jump/">Next · Actor Jump →</a></div></article></main>
+<footer><span>By <a href="https://github.com/snaildev99">Snail</a> · Unofficial community research</span>
+<a href="https://github.com/snaildev99/oot/issues">Report a correction ↗</a></footer>
+</body></html>

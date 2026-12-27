@@ -1,0 +1,8 @@
+status
+trace 333
+wait 4
+input A ls 0 32767 for 327
+wait 327
+input off
+wait 2
+status

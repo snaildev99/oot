@@ -1,0 +1,142 @@
+/* Movement Theory — print-inspired reading widths, figures set into the margins. */
+:root{--ink:#1f2935;--muted:#565e67;--rust:#b34428;--blue:#305599;--rule:#d6d5ce;--paper:#fdfcf9;--tint:#f7eee2;--sans:"Segoe UI",system-ui,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0 auto!important;max-width:920px!important;padding:0 36px 30px!important;font:18px/1.62 var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased}
+#title-block-header,.quarto-title-block,.quarto-title-banner,.quarto-title-meta{display:none}
+a{color:inherit;text-decoration:none}a:hover{color:var(--rust);text-decoration:underline}
+.mast,footer{display:flex;align-items:center;gap:28px;padding:24px 0 20px;border-bottom:1px solid var(--ink);font:14px var(--sans);font-variant-numeric:tabular-nums}
+.mark{display:flex;gap:12px;align-items:center;font:700 20px var(--serif);letter-spacing:-.75px}
+.mark svg{width:44px}
+.mark:hover{text-decoration:none;color:inherit}
+.mast span{font-size:13px;color:var(--muted)}
+.jump{margin-left:auto;display:flex;gap:22px}
+.folio{margin:50px 0 14px;font:650 12px var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--rust)}
+.folio span{margin:0 .52em}
+h1,h2,h3{letter-spacing:-.034em;font-weight:normal;line-height:1.13;max-width:720px;margin:0 auto;scroll-margin-top:18px}
+h1{font-size:clamp(41px,6vw,68px);letter-spacing:-.047em;max-width:none}
+h1+p{font-size:clamp(21px,2.5vw,25px);line-height:1.45;max-width:780px;margin:17px 0 35px;color:#404853;letter-spacing:-.017em}
+h1+p strong{font-weight:normal;color:var(--rust);font-style:italic}
+h2{margin-top:74px;border-top:1px solid var(--ink);padding-top:31px;font-size:clamp(34px,4.5vw,46px)}
+h3{margin-top:36px;font-size:28px}
+p{max-width:720px;margin:18px auto}
+p strong{font-weight:600}
+math{font-family:"Cambria Math","STIX Two Math",math}
+math[display="block"]{font-size:1.18em;display:block math;text-align:center;margin:29px auto;padding:7px 0;overflow-x:auto;overflow-y:hidden}
+figure{border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule);margin:34px 0 38px;padding:17px 0 16px;font:15px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+figure strong{font-weight:600}
+.figure-top,.tracks,.control,.presets{display:flex;align-items:center;gap:14px}
+.figure-top{gap:13px;font-size:18px}
+.fig-num{color:var(--rust);font-size:12px;letter-spacing:.09em;font-weight:700;text-transform:uppercase}
+.right{margin-left:auto;color:var(--muted);font-size:14px}
+.tracks{gap:26px;margin:15px 0 3px}
+.tracks>div{font-weight:650}
+.tracks i{display:inline-block;vertical-align:middle;width:17px;border-top:3px solid currentColor;margin-right:4px}
+.tracks output{margin-left:6px;color:var(--muted);font-weight:400;font-size:14px}
+.blue{color:var(--blue)}.red{color:var(--rust)}
+.chart svg{width:100%;display:block;overflow:visible}
+.chart text{font-size:13px;fill:var(--muted);font-family:var(--sans);font-variant-numeric:tabular-nums}
+.chart .label{font-weight:650;fill:var(--ink)}
+.chart .cruise{fill:var(--blue);font-weight:650}
+.chart .backfill{fill:var(--rust);font-weight:650}
+.chart .guide{stroke:var(--rule);stroke-width:.85}
+.chart .axis{stroke:#868a89;stroke-width:1}
+#trajectory,#steps{cursor:crosshair;touch-action:pan-y}
+.control{gap:10px;margin:14px 0 4px}
+.control label{font-weight:500;white-space:nowrap}
+.control output{font-weight:650;color:var(--rust);display:inline-block;min-width:2.1em;text-align:center}
+.control input[type=range]{flex:1;min-width:48px}
+input[type=range]{display:block;width:100%;accent-color:var(--rust);cursor:pointer;margin:0;height:28px}
+input[type=number],button,select{appearance:auto;background:transparent;border-radius:4px;padding:6px 11px;border:1px solid #c7c7bf;font:600 14px var(--sans);color:var(--ink);font-variant-numeric:tabular-nums;min-height:34px}
+button,select{cursor:pointer}
+button:disabled{opacity:.43;cursor:default}
+#zoom{margin-left:auto;font-weight:500;white-space:nowrap}
+button:hover,button[aria-pressed="true"]{background:#f8e9df;border-color:var(--rust);color:var(--rust)}
+#play{min-width:76px;background:var(--ink);color:white;border-color:var(--ink)}
+#play:hover{background:#354357}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+figcaption{font-size:14px;color:var(--muted);line-height:1.5;margin:15px 0 0}
+.result{font-family:var(--sans);font-size:16px;line-height:1.45;max-width:720px;width:100%;margin:28px auto 32px;border-collapse:collapse;display:table;font-variant-numeric:tabular-nums}
+.result caption{text-align:left;margin-bottom:10px;color:var(--muted);font-size:14px}
+th,td{font-weight:400;text-align:right;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+thead th{font-size:.9em;font-weight:650;border-top:1px solid currentColor;border-bottom-color:var(--ink)}
+tbody tr:last-child>*{border-color:var(--ink)}
+.distance-control{margin:20px 0 10px;gap:8px}
+#metres{width:114px;font-size:18px;padding:5px 10px}
+.presets{margin-left:auto;gap:7px}
+#steps{margin:8px 0}
+.timings{max-width:none;margin:10px 0 12px;font-size:15px}
+#plans{font-size:14px;line-height:1.65}
+#plans b{font-weight:650}
+#use-plate,.return{display:inline-block;color:var(--blue);font-weight:600;margin-top:10px;font-size:14px}
+#use-plate[hidden]{display:none}
+#velocity{margin:14px 0 0}
+#velocity-read{min-height:26px;margin-top:10px;color:var(--muted)}
+#velocity-read b,#rolls b{color:var(--ink)}
+.gain-control button{font:italic 18px var(--serif);padding:3px 12px}
+.allocation-control{margin:17px 0}
+#count{margin-right:14px}
+#rolls .slats{display:grid;gap:14px;margin:20px 0}
+.slat{display:flex;height:20px;background:#eeeee9;margin-bottom:7px}
+.slat .base{background:var(--blue);width:46.42857%}
+.slat .delay{background:var(--rust)}
+.one{text-align:center}
+.one b{font-size:22px}
+.one small{display:block;color:var(--muted);font-size:13px}
+#allocator .presets{margin:12px 0}
+#allocator .presets span{color:var(--muted);margin-right:5px}
+footer{margin-top:68px;border-bottom:0;border-top:1px solid var(--ink);font-size:13px;color:var(--muted)}
+footer span:first-child{font:700 16px var(--serif);color:var(--ink)}
+footer a{margin-left:auto}
+@media(max-width:720px){
+body{padding:0 20px 25px!important;font-size:17px}
+.mast{justify-content:space-between;gap:10px;padding:17px 0}
+.mark{font-size:18px;gap:7px}.mark svg{width:35px}
+.folio{margin-top:36px;font-size:10.5px}.folio span{margin:0 .2em}
+.jump{display:none}
+h1+p{margin-top:12px;margin-bottom:25px}
+h2{margin-top:50px;padding-top:24px}
+h3{font-size:25px}
+figure{margin:26px 0;padding:13px 0}
+.figure-top{font-size:16px;gap:10px}.fig-num{font-size:11px}
+.right{font-size:12px}
+.tracks{justify-content:space-between;gap:4px;margin-bottom:5px}
+.tracks output{display:block;margin:3px 0;font-size:12px}
+.control{gap:7px;font-size:14px}
+.presets{gap:5px}
+#play{min-width:60px}
+button,select{padding:5px 8px;font-size:13px}
+.flight-control button[data-time]{display:none}
+figcaption{font-size:13px}
+.distance-control{flex-wrap:wrap}
+.distance-control .presets{margin-left:0}
+#metres{font-size:16px;width:96px}
+.result{font-size:14px}
+td,th{padding:7px}
+.chart text{font-size:11.5px}
+math[display="block"]{font-size:1.03em}
+#rolls .slats{gap:5px}
+#count{margin-right:0}
+footer span:nth-child(2){display:none}
+}
+@media(max-width:440px){
+math[display="block"]{font-size:min(1em,3.8vw)}
+.figure-top{flex-wrap:wrap;gap:6px 9px}
+#zoom{font-size:12px}
+.mast span{font-size:11.5px}
+.distance-control .presets{width:100%}
+.right{display:none}
+.gain-control button{padding:4px 8px}
+.slat{height:13px}
+.result{font-size:13.5px}
+th,td{padding:7px 5px}
+}
+@media(max-width:360px){
+body{padding:0 14px 25px!important}
+.tracks output{font-size:11px}
+.allocation-control{flex-wrap:wrap}
+.allocation-control input[type=range]{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

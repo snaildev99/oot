@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slopes and banks · Movement Theory · Ocarina of Time (2026)</title><meta name="description" content="The 13-frame input window holds on inclines. Flight time changes with the slope.">
+<meta name="author" content="Snail"><meta property="og:title" content="Slopes and banks · Movement Theory · Ocarina of Time (2026)">
+<meta property="og:description" content="The 13-frame input window holds on inclines. Flight time changes with the slope."><link rel="canonical" href="https://snaildev99.github.io/oot/slopes/">
+<link rel="stylesheet" href="../assets/site.css"><link rel="icon" href="../assets/arc.svg"></head>
+<body><header><a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 55 26" fill="none" stroke-width="2.7"><path d="M1 23 Q17 -18 33 23" stroke="#305599"/><path d="M19 23 Q35 -18 51 23" stroke="#b34428"/><path d="M0 23H54" stroke="currentColor"/></svg>Movement Theory</a>
+<nav><a href="../#techniques">Techniques</a><a href="https://github.com/snaildev99/oot/tree/main/research">Research ↗</a><a href="https://github.com/snaildev99/oot">GitHub ↗</a></nav></header>
+<main><article><a class="return" href="../#techniques">← All techniques</a>
+<p class="kicker">05 &nbsp; / &nbsp; Gym</p><h1>Slopes and banks</h1><p>Measure the next hop from <strong>landing</strong>, even when the ground is tilted. In 392 single-tap tests the earliest successful X press was always 13 frames after the landing roll began.</p>
+<h2 id="adjust-the-rhythm">Adjust the rhythm</h2>
+<table>
+<thead>
+<tr>
+<th>Constant slope</th>
+<th style="text-align: right;">First landing</th>
+<th style="text-align: right;">Hop period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30° downhill</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">64 frames</td>
+</tr>
+<tr>
+<td>15° downhill</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">53 frames</td>
+</tr>
+<tr>
+<td>Flat</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">43 frames</td>
+</tr>
+<tr>
+<td>15° uphill</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">33 frames</td>
+</tr>
+<tr>
+<td>30° uphill</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">29 frames</td>
+</tr>
+</tbody>
+</table>
+<p>The slope changes how long Link stays airborne. A fixed 43-frame loop will drift out of step. Tap A at each landing and count from there.</p>
+<p>The <a href="../backfill/#split">backfill allocation</a> still worked on these constant slopes after recalibrating the landing distances. Rolling hills need a fresh prediction for each landing.</p>
+
+<div class="end"><a href="https://github.com/snaildev99/oot/blob/main/research/slopes.md">Read the research ↗</a>
+<a href="../jsc/">Next · JSC++ →</a></div></article></main>
+<footer><span>By <a href="https://github.com/snaildev99">Snail</a> · Unofficial community research</span>
+<a href="https://github.com/snaildev99/oot/issues">Report a correction ↗</a></footer>
+</body></html>

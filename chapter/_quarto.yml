@@ -1,0 +1,23 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Movement Theory"
+  author: "Snail"
+  chapters: [index.qmd]
+  output-file: movement-theory-backfill
+  search: false
+  page-navigation: false
+
+format:
+  html:
+    minimal: true
+    theme: none
+    toc: false
+    embed-resources: true
+    html-math-method: mathml
+    css: assets/chapter.css
+    include-before-body: assets/masthead.html
+    include-after-body: assets/scripts.html
+    number-sections: false
