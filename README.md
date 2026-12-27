@@ -1,6 +1,6 @@
-# Movement Theory
+# OoT Movement Guide
 
-[**Read the movement guide**](https://snaildev99.github.io/oot/) · [Research notebook](research/) · [Interactive backfill chapter](https://snaildev99.github.io/oot/backfill/)
+[**Read the movement guide**](https://snaildev99.github.io/oot/) · [Research notebook](research/) · [Backfill calculator](https://snaildev99.github.io/oot/backfill/)
 
 An unofficial reference for Ocarina of Time (2026) by [Snail](https://github.com/snaildev99). Each guide gives the inputs, what to look for and the conditions under which the result was measured.
 
@@ -12,8 +12,8 @@ The [research index](research/) distinguishes measurements in the PC game, simul
 
 ## Maintain the site
 
-- Edit the short articles in [guides](guides/). The topic list in [build.py](build.py) defines each URL, summary, evidence label and research link.
-- Edit the interactive chapter in [chapter/index.qmd](chapter/index.qmd). The recorded data are bundled. The home chart reads the same measured positions from the verification CSV.
+- Edit the short articles in [guides](guides/). The topic list in [build.py](build.py) defines each URL, summary and research link.
+- Edit the backfill calculator in [chapter/index.qmd](chapter/index.qmd). The recorded data are bundled.
 - Keep detailed methods, limitations and references in [research](research/) so citations work directly on GitHub.
 - With Python 3.9+ and Quarto (tested with 1.11.9), run `python build.py` from the repository root. Run `python -m http.server 8000 --directory docs` for a local preview. Review and commit the source and rendered output together. GitHub Pages serves `main /docs` with no build service required.
 

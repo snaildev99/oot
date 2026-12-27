@@ -1,33 +1,27 @@
-/* Movement Theory — print-inspired reading widths, figures set into the margins. */
-:root{--ink:#1f2935;--muted:#565e67;--rust:#b34428;--blue:#305599;--rule:#d6d5ce;--paper:#fdfcf9;--tint:#f7eee2;--sans:"Segoe UI",system-ui,sans-serif;--serif:Georgia,"Times New Roman",serif}
+:root{--ink:#1f2935;--muted:#565e67;--rust:#b34428;--blue:#305599;--rule:#d6d5ce;--paper:#fff;--tint:#f7eee2;--sans:"Segoe UI",system-ui,sans-serif;--serif:var(--sans)}
 *{box-sizing:border-box}
 html{background:var(--paper);color:var(--ink);scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0 auto!important;max-width:920px!important;padding:0 36px 30px!important;font:18px/1.62 var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{margin:0 auto!important;max-width:920px!important;padding:0 36px 30px!important;font:16px/1.6 var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased}
 #title-block-header,.quarto-title-block,.quarto-title-banner,.quarto-title-meta{display:none}
-a{color:inherit;text-decoration:none}a:hover{color:var(--rust);text-decoration:underline}
-.mast,footer{display:flex;align-items:center;gap:28px;padding:24px 0 20px;border-bottom:1px solid var(--ink);font:14px var(--sans);font-variant-numeric:tabular-nums}
-.mark{display:flex;gap:12px;align-items:center;font:700 20px var(--serif);letter-spacing:-.75px}
-.mark svg{width:44px}
-.mark:hover{text-decoration:none;color:inherit}
-.mast span{font-size:13px;color:var(--muted)}
-.jump{margin-left:auto;display:flex;gap:22px}
-.folio{margin:50px 0 14px;font:650 12px var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--rust)}
-.folio span{margin:0 .52em}
-h1,h2,h3{letter-spacing:-.034em;font-weight:normal;line-height:1.13;max-width:720px;margin:0 auto;scroll-margin-top:18px}
-h1{font-size:clamp(41px,6vw,68px);letter-spacing:-.047em;max-width:none}
-h1+p{font-size:clamp(21px,2.5vw,25px);line-height:1.45;max-width:780px;margin:17px 0 35px;color:#404853;letter-spacing:-.017em}
-h1+p strong{font-weight:normal;color:var(--rust);font-style:italic}
-h2{margin-top:74px;border-top:1px solid var(--ink);padding-top:31px;font-size:clamp(34px,4.5vw,46px)}
-h3{margin-top:36px;font-size:28px}
+a{color:var(--blue);text-underline-offset:3px}
+.mast,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--rule);font:14px var(--sans)}
+.mast a{text-decoration:none}
+.mast a:hover{text-decoration:underline}
+.jump{margin-left:auto;display:flex;gap:16px}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.25;max-width:720px;margin:0 auto;scroll-margin-top:18px}
+h1{font-size:34px;margin-top:28px}
+h2{margin-top:36px;font-size:24px}
+h3{margin-top:24px;font-size:19px}
+details{max-width:720px;margin:14px auto;padding:12px 16px;background:#f4f7fb;border-radius:6px}
+summary{color:var(--blue);cursor:pointer;font-weight:600}
 p{max-width:720px;margin:18px auto}
 p strong{font-weight:600}
 math{font-family:"Cambria Math","STIX Two Math",math}
 math[display="block"]{font-size:1.18em;display:block math;text-align:center;margin:29px auto;padding:7px 0;overflow-x:auto;overflow-y:hidden}
-figure{border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule);margin:34px 0 38px;padding:17px 0 16px;font:15px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+figure{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:24px 0 24px;padding:17px 0 16px;font:15px/1.4 var(--sans);font-variant-numeric:tabular-nums}
 figure strong{font-weight:600}
 .figure-top,.tracks,.control,.presets{display:flex;align-items:center;gap:14px}
 .figure-top{gap:13px;font-size:18px}
-.fig-num{color:var(--rust);font-size:12px;letter-spacing:.09em;font-weight:700;text-transform:uppercase}
 .right{margin-left:auto;color:var(--muted);font-size:14px}
 .tracks{gap:26px;margin:15px 0 3px}
 .tracks>div{font-weight:650}
@@ -89,16 +83,14 @@ tbody tr:last-child>*{border-color:var(--ink)}
 #allocator .presets span{color:var(--muted);margin-right:5px}
 footer{margin-top:68px;border-bottom:0;border-top:1px solid var(--ink);font-size:13px;color:var(--muted)}
 footer span:first-child{font:700 16px var(--serif);color:var(--ink)}
-footer a{margin-left:auto}
+footer a:last-child{margin-left:auto}
 @media(max-width:720px){
 body{padding:0 20px 25px!important;font-size:17px}
 .mast{justify-content:space-between;gap:10px;padding:17px 0}
-.mark{font-size:18px;gap:7px}.mark svg{width:35px}
 .folio{margin-top:36px;font-size:10.5px}.folio span{margin:0 .2em}
 .jump{display:none}
 h1+p{margin-top:12px;margin-bottom:25px}
-h2{margin-top:50px;padding-top:24px}
-h3{font-size:25px}
+h2{margin-top:30px}
 figure{margin:26px 0;padding:13px 0}
 .figure-top{font-size:16px;gap:10px}.fig-num{font-size:11px}
 .right{font-size:12px}
@@ -125,7 +117,6 @@ footer span:nth-child(2){display:none}
 math[display="block"]{font-size:min(1em,3.8vw)}
 .figure-top{flex-wrap:wrap;gap:6px 9px}
 #zoom{font-size:12px}
-.mast span{font-size:11.5px}
 .distance-control .presets{width:100%}
 .right{display:none}
 .gain-control button{padding:4px 8px}

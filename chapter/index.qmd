@@ -1,11 +1,13 @@
-# The backfill algorithm {#backfill .unnumbered}
+# Timing the last hop {#backfill .unnumbered}
 
-At 27.80 metres, the faster of these two roll-hop sequences crosses in midair. If his feet have to touch the ground, delaying the jumps saves **six frames**.
+If the finish requires ground contact, try rolling a little longer between hops. At 27.80 m, that saves **six frames**. If crossing in the air counts, the shorter rolls win by one frame.
+
+[Check distance](#distance) · [Plan rolls](#split)
 
 ::: {.content-visible when-format="html"}
 ```{=html}
 <figure id="landing">
-<div class="figure-top"><span class="fig-num">Fig. 01</span><strong>The last hop</strong><span class="right">27.80 m finish</span></div>
+<div class="figure-top"><strong>The last hop</strong><span class="right">27.80 m finish</span></div>
 <div class="tracks">
   <div class="blue"><i></i> Cruise <output id="cruise-read"></output></div>
   <div class="red"><i></i> Backfill <output id="backfill-read"></output></div>
@@ -55,7 +57,7 @@ How much can you save if you know the distance in advance? Compare two sets of s
 ::: {.content-visible when-format="html"}
 ```{=html}
 <figure id="savings">
-<div class="figure-top"><span class="fig-num">Fig. 02</span><strong>Frames saved by distance</strong><button type="button" id="zoom" aria-pressed="false">Zoom to 2 m</button></div>
+<div class="figure-top"><strong>Frames saved by distance</strong><button type="button" id="zoom" aria-pressed="false">Zoom to 2 m</button></div>
 <div class="control distance-control">
 <label for="metres">Finish</label><input type="number" id="metres" min="3" max="29.2" step=".001" value="27.800" inputmode="decimal"><span>m</span>
 <div class="presets"><button type="button" data-mm="26200">26.20</button><button type="button" data-mm="27799">27.799</button><button type="button" data-mm="27800">27.80</button></div>
@@ -73,7 +75,8 @@ How much can you save if you know the distance in advance? Compare two sets of s
 
 At 27.80 m the flexible set picks cruise for the plane, so the saving is **zero**. The one-frame difference in the opening table compares two individual runs. At 26.20 m, rolls of 16, 17, 17, 17 and 17 frames improve **both** finishes from 267 to 266.
 
-### Why the graph has steps
+<details>
+<summary>Why the graph has steps</summary>
 
 For a chosen finish rule, let $M_i(t)$ be the greatest eligible distance reached through frame $t$ in set $i$. Use $i=0$ for fixed and $i=1$ for flexible. The first arrival at distance $d$ is
 
@@ -91,15 +94,16 @@ At 27.80 m the plate counts frames 283 through 288. Changing $d$ can move either
 
 For a finite plate, a grounded reading at $x$ covers goals in $[x-2,x]$. We checked that these intervals leave no gaps up to each running maximum in the tested range. Elsewhere, check both edges directly. A single hop can clear the whole plate.
 
+</details>
 
 ## Where the extra frames go {#roll}
 
-Suppose we have five rolls and four extra frames. Should the last roll get all four? Should four rolls get one each? The measured speed curve gives a third answer. Put two frames on each of the last two rolls.
+If you have five rolls and four extra frames, put two on each of the last two rolls. The second added frame gives slightly more distance than the first.
 
 ::: {.content-visible when-format="html"}
 ```{=html}
 <figure id="gain">
-<div class="figure-top"><span class="fig-num">Fig. 03</span><strong>Inside the landing roll</strong></div>
+<div class="figure-top"><strong>Inside the landing roll</strong></div>
 <div id="velocity" class="chart" role="img" aria-label="Roll speed at samples 3 through 29 with the gains of extensions a, b and c magnified"></div>
 <div class="control gain-control">
 <label for="sample">Sample <output id="sample-no">16</output></label>
@@ -113,6 +117,9 @@ Suppose we have five rolls and four extra frames. Should the last roll get all f
 :::
 
 
+<details>
+<summary>How much distance each extra frame adds</summary>
+
 The grounded transition out of a roll of length $r$ uses speed sample $v_{r+1}$. A 13-frame roll already gets the benefit of sample 14. The first extension therefore adds **sample 15**. At 60 Hz, speed in metres per second gives this gain in millimetres for extension $j$.
 
 $$
@@ -121,7 +128,10 @@ $$
 
 The first three gains are $a=93.63222122$, $b=93.63257090$ and $c=93.63234838$ mm. The second beats the first by just **0.35 micrometres**. These differences rank ways to spend the same time. Landing earlier on the plate accounts for the six-frame saving.
 
-### A budget for the next landing {#budget}
+</details>
+
+<details id="budget">
+<summary>Calculate the landing frame</summary>
 
 Let $n$ count complete rolls between hops. The first hop lands on frame 31. Each minimum cycle adds 43 frames. Spending $E$ extra frames across the rolls shifts the last planned landing to
 
@@ -133,20 +143,16 @@ For the example, $n=5$ and $E=36$ give a landing on frame 282. One more grounded
 
 The delay works because the new plan also drops a cycle. Trading 43 frames for 36 puts the landing seven frames earlier. Spending one of those frames on the ground leaves six in hand.
 
+</details>
 
-## The allocation rule {#split}
+## Calculate roll lengths {#split}
 
-Give roll $i$ an extra $k_i$ frames beyond 13. Each roll can take up to 15 extras in this model. Define $G(k)$ as the gain on one roll, with $G(0)=0$. At a fixed budget, maximize total distance.
-
-$$
-G(k)=\sum_{j=1}^{k}m_j,\qquad
-B_n(E)=\max_{\substack{\sum_i k_i=E\\0\le k_i\le15}}\sum_{i=1}^{n}G(k_i).
-$$
+Choose the number of rolls between hops and the extra frames to spend. Add two frames per roll starting from the end, then spread the rest evenly. The calculator handles odd totals.
 
 ::: {.content-visible when-format="html"}
 ```{=html}
 <figure id="allocator">
-<div class="figure-top"><span class="fig-num">Fig. 04</span><strong>Distribute the delay</strong></div>
+<div class="figure-top"><strong>Distribute the delay</strong></div>
 <div class="control allocation-control">
 <label for="count">Rolls</label><select id="count"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option></select>
 <label for="extra">Extra frames <output id="extra-no">36</output></label>
@@ -160,7 +166,15 @@ $$
 ```
 :::
 
-### Why pairs come first
+<details>
+<summary>Why add frames in pairs?</summary>
+
+Give roll $i$ an extra $k_i$ frames beyond 13. Each roll can take up to 15 extras in this model. Define $G(k)$ as the gain on one roll, with $G(0)=0$. At a fixed budget, maximize total distance.
+
+$$
+G(k)=\sum_{j=1}^{k}m_j,\qquad
+B_n(E)=\max_{\substack{\sum_i k_i=E\\0\le k_i\le15}}\sum_{i=1}^{n}G(k_i).
+$$
 
 The curve has three useful properties. We measured $b>c>a$, $a+b>2c$, and strictly decreasing gains after $c$.
 
@@ -178,9 +192,11 @@ $$
 
 At the cap, all $n$ rolls take 15 extras. We checked the rule against dynamic programming for every budget from one to six rolls.
 
+</details>
+
 Working backwards breaks ties. Recompute the split when the budget changes. With five rolls, three extras give **13, 13, 13, 13, 16**. Four give **13, 13, 13, 15, 15**.
 
-### What the evidence covers {#scope}
+### Test conditions {#scope}
 
 This comparison covers roll hops. The [boomerang cancel](https://snaildev99.github.io/oot/bhop/) uses a different inventory and skips the roll. The [measurements and proof](https://github.com/snaildev99/oot/tree/main/research/roll-hop) include the recorded positions and a Python scorer.
 

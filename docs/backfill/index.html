@@ -8,7 +8,7 @@
 
 <meta name="author" content="Snail">
 
-<title>Backfill · Movement Theory</title><link rel="icon" href="../assets/arc.svg"><link rel="canonical" href="https://snaildev99.github.io/oot/backfill/">
+<title>Timing the last hop · OoT Movement Guide</title>
 <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -29,36 +29,30 @@ margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 
 
 
-<style type="text/css">
-:root{--ink:#1f2935;--muted:#565e67;--rust:#b34428;--blue:#305599;--rule:#d6d5ce;--paper:#fdfcf9;--tint:#f7eee2;--sans:"Segoe UI",system-ui,sans-serif;--serif:Georgia,"Times New Roman",serif}
+<style type="text/css">:root{--ink:#1f2935;--muted:#565e67;--rust:#b34428;--blue:#305599;--rule:#d6d5ce;--paper:#fff;--tint:#f7eee2;--sans:"Segoe UI",system-ui,sans-serif;--serif:var(--sans)}
 *{box-sizing:border-box}
 html{background:var(--paper);color:var(--ink);scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0 auto!important;max-width:920px!important;padding:0 36px 30px!important;font:18px/1.62 var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{margin:0 auto!important;max-width:920px!important;padding:0 36px 30px!important;font:16px/1.6 var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased}
 #title-block-header,.quarto-title-block,.quarto-title-banner,.quarto-title-meta{display:none}
-a{color:inherit;text-decoration:none}a:hover{color:var(--rust);text-decoration:underline}
-.mast,footer{display:flex;align-items:center;gap:28px;padding:24px 0 20px;border-bottom:1px solid var(--ink);font:14px var(--sans);font-variant-numeric:tabular-nums}
-.mark{display:flex;gap:12px;align-items:center;font:700 20px var(--serif);letter-spacing:-.75px}
-.mark svg{width:44px}
-.mark:hover{text-decoration:none;color:inherit}
-.mast span{font-size:13px;color:var(--muted)}
-.jump{margin-left:auto;display:flex;gap:22px}
-.folio{margin:50px 0 14px;font:650 12px var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--rust)}
-.folio span{margin:0 .52em}
-h1,h2,h3{letter-spacing:-.034em;font-weight:normal;line-height:1.13;max-width:720px;margin:0 auto;scroll-margin-top:18px}
-h1{font-size:clamp(41px,6vw,68px);letter-spacing:-.047em;max-width:none}
-h1+p{font-size:clamp(21px,2.5vw,25px);line-height:1.45;max-width:780px;margin:17px 0 35px;color:#404853;letter-spacing:-.017em}
-h1+p strong{font-weight:normal;color:var(--rust);font-style:italic}
-h2{margin-top:74px;border-top:1px solid var(--ink);padding-top:31px;font-size:clamp(34px,4.5vw,46px)}
-h3{margin-top:36px;font-size:28px}
+a{color:var(--blue);text-underline-offset:3px}
+.mast,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--rule);font:14px var(--sans)}
+.mast a{text-decoration:none}
+.mast a:hover{text-decoration:underline}
+.jump{margin-left:auto;display:flex;gap:16px}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.25;max-width:720px;margin:0 auto;scroll-margin-top:18px}
+h1{font-size:34px;margin-top:28px}
+h2{margin-top:36px;font-size:24px}
+h3{margin-top:24px;font-size:19px}
+details{max-width:720px;margin:14px auto;padding:12px 16px;background:#f4f7fb;border-radius:6px}
+summary{color:var(--blue);cursor:pointer;font-weight:600}
 p{max-width:720px;margin:18px auto}
 p strong{font-weight:600}
 math{font-family:"Cambria Math","STIX Two Math",math}
 math[display="block"]{font-size:1.18em;display:block math;text-align:center;margin:29px auto;padding:7px 0;overflow-x:auto;overflow-y:hidden}
-figure{border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule);margin:34px 0 38px;padding:17px 0 16px;font:15px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+figure{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:24px 0 24px;padding:17px 0 16px;font:15px/1.4 var(--sans);font-variant-numeric:tabular-nums}
 figure strong{font-weight:600}
 .figure-top,.tracks,.control,.presets{display:flex;align-items:center;gap:14px}
 .figure-top{gap:13px;font-size:18px}
-.fig-num{color:var(--rust);font-size:12px;letter-spacing:.09em;font-weight:700;text-transform:uppercase}
 .right{margin-left:auto;color:var(--muted);font-size:14px}
 .tracks{gap:26px;margin:15px 0 3px}
 .tracks>div{font-weight:650}
@@ -120,16 +114,14 @@ tbody tr:last-child>*{border-color:var(--ink)}
 #allocator .presets span{color:var(--muted);margin-right:5px}
 footer{margin-top:68px;border-bottom:0;border-top:1px solid var(--ink);font-size:13px;color:var(--muted)}
 footer span:first-child{font:700 16px var(--serif);color:var(--ink)}
-footer a{margin-left:auto}
+footer a:last-child{margin-left:auto}
 @media(max-width:720px){
 body{padding:0 20px 25px!important;font-size:17px}
 .mast{justify-content:space-between;gap:10px;padding:17px 0}
-.mark{font-size:18px;gap:7px}.mark svg{width:35px}
 .folio{margin-top:36px;font-size:10.5px}.folio span{margin:0 .2em}
 .jump{display:none}
 h1+p{margin-top:12px;margin-bottom:25px}
-h2{margin-top:50px;padding-top:24px}
-h3{font-size:25px}
+h2{margin-top:30px}
 figure{margin:26px 0;padding:13px 0}
 .figure-top{font-size:16px;gap:10px}.fig-num{font-size:11px}
 .right{font-size:12px}
@@ -156,7 +148,6 @@ footer span:nth-child(2){display:none}
 math[display="block"]{font-size:min(1em,3.8vw)}
 .figure-top{flex-wrap:wrap;gap:6px 9px}
 #zoom{font-size:12px}
-.mast span{font-size:11.5px}
 .distance-control .presets{width:100%}
 .right{display:none}
 .gain-control button{padding:4px 8px}
@@ -172,34 +163,27 @@ body{padding:0 14px 25px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-</head>
+<link rel="icon" href="../assets/arc.svg"><link rel="canonical" href="https://snaildev99.github.io/oot/backfill/"></head>
 
 <body>
 
-<nav class="mast" aria-label="Chapter navigation">
-
-  <a class="mark" href="../" aria-label="Movement Theory home"><svg aria-hidden="true" viewbox="0 0 55 26" fill="none" stroke-width="2.4"><path d="M1 23 Q17 -18 33 23" stroke="#305599"></path><path d="M19 23 Q35 -18 51 23" stroke="#b34428"></path><path d="M0 23H54" stroke="currentColor"></path></svg>Movement Theory</a>
-
-  <div class="jump"><a href="#distance">Distance</a><a href="#roll">Velocity</a><a href="#split">Allocation</a></div>
-
-  <span>Snail &nbsp; / &nbsp; 2026</span>
-
+<nav class="mast" aria-label="Backfill tools">
+  <a class="mark" href="../#techniques">← All techniques</a>
+  <div class="jump"><a href="#distance">Distance</a><a href="#roll">Speed</a><a href="#split">Roll lengths</a></div>
 </nav>
 
-<div class="folio">Backfill <span>·</span> Child Link <span>·</span> Level ground</div>
-
-
 <header id="title-block-header">
-<h1 class="title">Movement Theory</h1>
+<h1 class="title">Timing the last hop · OoT Movement Guide</h1>
 <p class="author">Snail</p>
 
 </header>
 
 
-<h1 class="unnumbered" id="backfill">The backfill algorithm</h1>
-<p>At 27.80 metres, the faster of these two roll-hop sequences crosses in midair. If his feet have to touch the ground, delaying the jumps saves <strong>six frames</strong>.</p>
+<h1 class="unnumbered" id="backfill">Timing the last hop</h1>
+<p>If the finish requires ground contact, try rolling a little longer between hops. At 27.80 m, that saves <strong>six frames</strong>. If crossing in the air counts, the shorter rolls win by one frame.</p>
+<p><a href="#distance">Check distance</a> · <a href="#split">Plan rolls</a></p>
 <figure id="landing">
-<div class="figure-top"><span class="fig-num">Fig. 01</span><strong>The last hop</strong><span class="right">27.80 m finish</span></div>
+<div class="figure-top"><strong>The last hop</strong><span class="right">27.80 m finish</span></div>
 <div class="tracks">
   <div class="blue"><i></i> Cruise <output id="cruise-read"></output></div>
   <div class="red"><i></i> Backfill <output id="backfill-read"></output></div>
@@ -253,7 +237,7 @@ body{padding:0 14px 25px!important}
 <h2 id="distance">Move the finish line</h2>
 <p>How much can you save if you know the distance in advance? Compare two sets of schedules. The <strong>fixed</strong> set uses 13-frame rolls between hops and can stop hopping to roll out. The <strong>flexible</strong> set adds schedules with longer rolls. It can always choose a fixed run.</p>
 <figure id="savings">
-<div class="figure-top"><span class="fig-num">Fig. 02</span><strong>Frames saved by distance</strong><button type="button" id="zoom" aria-pressed="false">Zoom to 2 m</button></div>
+<div class="figure-top"><strong>Frames saved by distance</strong><button type="button" id="zoom" aria-pressed="false">Zoom to 2 m</button></div>
 <div class="control distance-control">
 <label for="metres">Finish</label><input type="number" id="metres" min="3" max="29.2" step=".001" value="27.800" inputmode="decimal"><span>m</span>
 <div class="presets"><button type="button" data-mm="26200">26.20</button><button type="button" data-mm="27799">27.799</button><button type="button" data-mm="27800">27.80</button></div>
@@ -279,7 +263,10 @@ body{padding:0 14px 25px!important}
 <figcaption>Drag either graph or use the distance field for 1 mm steps. The graphs have different vertical scales. Plans show the scheduled rolls, even when a run finishes before its last hop. Ties favour less delay, then fewer rolls.</figcaption>
 </figure>
 <p>At 27.80 m the flexible set picks cruise for the plane, so the saving is <strong>zero</strong>. The one-frame difference in the opening table compares two individual runs. At 26.20 m, rolls of 16, 17, 17, 17 and 17 frames improve <strong>both</strong> finishes from 267 to 266.</p>
-<h3 id="why-the-graph-has-steps">Why the graph has steps</h3>
+<details>
+<summary>
+Why the graph has steps
+</summary>
 <p>For a chosen finish rule, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M_i(t)</annotation></semantics></math> be the greatest eligible distance reached through frame <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> in set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">i=0</annotation></semantics></math> for fixed and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i=1</annotation></semantics></math> for flexible. The first arrival at distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> is</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>t</mi><mo>∣</mo><msub><mi>M</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><mi>d</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
 T_i(d)=\min\{t\mid M_i(t)\ge d\}.
@@ -290,10 +277,11 @@ S(d)=T_0(d)-T_1(d)=\sum_{t=1}^{299}\mathbf{1}\{M_0(t)&lt;d\le M_1(t)\}.
 </annotation></semantics></math></p>
 <p>At 27.80 m the plate counts frames 283 through 288. Changing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> can move either arrival by a frame, so the difference can go up or down.</p>
 <p>For a finite plate, a grounded reading at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> covers goals in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[x-2,x]</annotation></semantics></math>. We checked that these intervals leave no gaps up to each running maximum in the tested range. Elsewhere, check both edges directly. A single hop can clear the whole plate.</p>
+</details>
 <h2 id="roll">Where the extra frames go</h2>
-<p>Suppose we have five rolls and four extra frames. Should the last roll get all four? Should four rolls get one each? The measured speed curve gives a third answer. Put two frames on each of the last two rolls.</p>
+<p>If you have five rolls and four extra frames, put two on each of the last two rolls. The second added frame gives slightly more distance than the first.</p>
 <figure id="gain">
-<div class="figure-top"><span class="fig-num">Fig. 03</span><strong>Inside the landing roll</strong></div>
+<div class="figure-top"><strong>Inside the landing roll</strong></div>
 <div id="velocity" class="chart" role="img" aria-label="Roll speed at samples 3 through 29 with the gains of extensions a, b and c magnified"></div>
 <div class="control gain-control">
 <label for="sample">Sample <output id="sample-no">16</output></label>
@@ -303,26 +291,31 @@ S(d)=T_0(d)-T_1(d)=\sum_{t=1}^{299}\mathbf{1}\{M_0(t)&lt;d\le M_1(t)\}.
 <div id="velocity-read" aria-live="polite"></div>
 <figcaption>Samples 3 through 29 show the top of the speed curve. The magnified view compares extra distance with the first extension, in micrometres.</figcaption>
 </figure>
+<details>
+<summary>
+How much distance each extra frame adds
+</summary>
 <p>The grounded transition out of a roll of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> uses speed sample <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">v_{r+1}</annotation></semantics></math>. A 13-frame roll already gets the benefit of sample 14. The first extension therefore adds <strong>sample 15</strong>. At 60 Hz, speed in metres per second gives this gain in millimetres for extension <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>.</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>j</mi></msub><mo>=</mo><mfrac><mn>1000</mn><mn>60</mn></mfrac><mspace width="0.167em"></mspace><msub><mi>v</mi><mrow><mn>14</mn><mo>+</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">
 m_j=\frac{1000}{60}\,v_{14+j}
 </annotation></semantics></math></p>
 <p>The first three gains are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>93.63222122</mn></mrow><annotation encoding="application/x-tex">a=93.63222122</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>93.63257090</mn></mrow><annotation encoding="application/x-tex">b=93.63257090</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>93.63234838</mn></mrow><annotation encoding="application/x-tex">c=93.63234838</annotation></semantics></math> mm. The second beats the first by just <strong>0.35 micrometres</strong>. These differences rank ways to spend the same time. Landing earlier on the plate accounts for the six-frame saving.</p>
-<h3 id="budget">A budget for the next landing</h3>
+</details>
+<details id="budget">
+<summary>
+Calculate the landing frame
+</summary>
 <p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> count complete rolls between hops. The first hop lands on frame 31. Each minimum cycle adds 43 frames. Spending <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math> extra frames across the rolls shifts the last planned landing to</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mn>31</mn><mo>+</mo><mn>43</mn><mi>n</mi><mo>+</mo><mi>E</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
 t_{\mathrm{land}}=31+43n+E.
 </annotation></semantics></math></p>
 <p>For the example, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">n=5</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">E=36</annotation></semantics></math> give a landing on frame 282. One more grounded frame carries Link over the line. Spreading the 36 extras as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">7+7+7+7+8</annotation></semantics></math> gives the roll lengths <strong>20, 20, 20, 20, 21</strong>.</p>
 <p>The delay works because the new plan also drops a cycle. Trading 43 frames for 36 puts the landing seven frames earlier. Spending one of those frames on the ground leaves six in hand.</p>
-<h2 id="split">The allocation rule</h2>
-<p>Give roll <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> an extra <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mi>i</mi></msub><annotation encoding="application/x-tex">k_i</annotation></semantics></math> frames beyond 13. Each roll can take up to 15 extras in this model. Define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G(k)</annotation></semantics></math> as the gain on one roll, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G(0)=0</annotation></semantics></math>. At a fixed budget, maximize total distance.</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>m</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>B</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">max</mi><mtable><mtr><mtd columnalign="center" style="text-align: center"><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>k</mi><mi>i</mi></msub><mo>=</mo><mi>E</mi></mrow></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mrow><mn>0</mn><mo>≤</mo><msub><mi>k</mi><mi>i</mi></msub><mo>≤</mo><mn>15</mn></mrow></mtd></mtr></mtable></munder><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>G</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>k</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
-G(k)=\sum_{j=1}^{k}m_j,\qquad
-B_n(E)=\max_{\substack{\sum_i k_i=E\\0\le k_i\le15}}\sum_{i=1}^{n}G(k_i).
-</annotation></semantics></math></p>
+</details>
+<h2 id="split">Calculate roll lengths</h2>
+<p>Choose the number of rolls between hops and the extra frames to spend. Add two frames per roll starting from the end, then spread the rest evenly. The calculator handles odd totals.</p>
 <figure id="allocator">
-<div class="figure-top"><span class="fig-num">Fig. 04</span><strong>Distribute the delay</strong></div>
+<div class="figure-top"><strong>Distribute the delay</strong></div>
 <div class="control allocation-control">
 <label for="count">Rolls</label><select id="count"><option>1</option><option>2</option><option>3</option><option>4</option><option selected="">5</option><option>6</option></select>
 <label for="extra">Extra frames <output id="extra-no">36</output></label>
@@ -333,7 +326,15 @@ B_n(E)=\max_{\substack{\sum_i k_i=E\\0\le k_i\le15}}\sum_{i=1}^{n}G(k_i).
 <figcaption>Blue marks the 13-frame minimum. Red marks added frames. The model predicts the last scheduled landing, which can fall after the finish or beyond the 300-frame sweep.</figcaption>
 <a href="#savings" class="return">Return to the distance graph ↑</a>
 </figure>
-<h3 id="why-pairs-come-first">Why pairs come first</h3>
+<details>
+<summary>
+Why add frames in pairs?
+</summary>
+<p>Give roll <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> an extra <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>k</mi><mi>i</mi></msub><annotation encoding="application/x-tex">k_i</annotation></semantics></math> frames beyond 13. Each roll can take up to 15 extras in this model. Define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">G(k)</annotation></semantics></math> as the gain on one roll, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">G(0)=0</annotation></semantics></math>. At a fixed budget, maximize total distance.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mi>m</mi><mi>j</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>B</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">max</mi><mtable><mtr><mtd columnalign="center" style="text-align: center"><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>k</mi><mi>i</mi></msub><mo>=</mo><mi>E</mi></mrow></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mrow><mn>0</mn><mo>≤</mo><msub><mi>k</mi><mi>i</mi></msub><mo>≤</mo><mn>15</mn></mrow></mtd></mtr></mtable></munder><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>G</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>k</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G(k)=\sum_{j=1}^{k}m_j,\qquad
+B_n(E)=\max_{\substack{\sum_i k_i=E\\0\le k_i\le15}}\sum_{i=1}^{n}G(k_i).
+</annotation></semantics></math></p>
 <p>The curve has three useful properties. We measured <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mi>c</mi><mo>&gt;</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b&gt;c&gt;a</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>&gt;</mo><mn>2</mn><mi>c</mi></mrow><annotation encoding="application/x-tex">a+b&gt;2c</annotation></semantics></math>, and strictly decreasing gains after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.</p>
 <p><strong>1. Avoid singles.</strong> Two singles improve as a pair because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b&gt;a</annotation></semantics></math>. A single and a pair improve as a triple because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">c&gt;a</annotation></semantics></math>. If a single sits beside a roll with three or more extras, move that roll’s last frame onto the single. It earns <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> and costs at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>. Only a budget of one forces a single.</p>
 <p><strong>2. Fill pairs.</strong> While a roll has no extras, any two frames above existing pairs can move to it. They cost at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>c</mi></mrow><annotation encoding="application/x-tex">2c</annotation></semantics></math> and earn <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a+b</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>E</mi><mo>&lt;</mo><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2\le E&lt;2n</annotation></semantics></math>, form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>E</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor E/2\rfloor</annotation></semantics></math> pairs. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math> is odd, upgrade one pair to a triple.</p>
@@ -343,8 +344,9 @@ B_n(E)=\max_{\substack{\sum_i k_i=E\\0\le k_i\le15}}\sum_{i=1}^{n}G(k_i).
 B_n(E)=(n-r)G(q)+rG(q+1).
 </annotation></semantics></math></p>
 <p>At the cap, all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> rolls take 15 extras. We checked the rule against dynamic programming for every budget from one to six rolls.</p>
+</details>
 <p>Working backwards breaks ties. Recompute the split when the budget changes. With five rolls, three extras give <strong>13, 13, 13, 13, 16</strong>. Four give <strong>13, 13, 13, 15, 15</strong>.</p>
-<h3 id="scope">What the evidence covers</h3>
+<h3 id="scope">Test conditions</h3>
 <p>This comparison covers roll hops. The <a href="../bhop/">boomerang cancel</a> uses a different inventory and skips the roll. The <a href="https://github.com/snaildev99/oot/tree/main/research/roll-hop">measurements and proof</a> include the recorded positions and a Python scorer.</p>
 <p>The proof assumes identical, additive roll profiles. Coordinate rounding can erase tiny differences. The distance graph uses measured positions from 270 simulator schedules, each recorded for 300 frames. The sweep tried one split per tested roll count and budget. Its best results apply to those schedules.</p>
 <p>The two hop runs start from rest with full forward and ZL held, X on input 1, A on landing and X again after the chosen roll length. Steering, slopes and different trigger rules need separate tests. This Station 01 result still needs independent emulator and console checks.</p>

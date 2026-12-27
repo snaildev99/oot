@@ -1,6 +1,6 @@
 # Research notebook
 
-[Movement Theory](https://snaildev99.github.io/oot/) has the short versions. These notes preserve the measurements, the controls and the limits of each claim.
+[OoT Movement Guide](https://snaildev99.github.io/oot/) has the short versions. These notes preserve the measurements, the controls and the limits of each claim.
 
 | Question | Evidence |
 |---|---|

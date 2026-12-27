@@ -3,10 +3,10 @@ project:
   output-dir: _book
 
 book:
-  title: "Movement Theory"
+  title: "Timing the last hop · OoT Movement Guide"
   author: "Snail"
   chapters: [index.qmd]
-  output-file: movement-theory-backfill
+  output-file: backfill
   search: false
   page-navigation: false
 

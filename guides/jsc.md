@@ -1,4 +1,4 @@
-Use the **Plus menu** to swap off the Deku Stick and back in one pause. Each successful renewal gives Link another upward push.
+For a jump-slash cancel (JSC), switch off the Deku Stick and back. JSC++ lets you make both swaps in one **Plus menu** pause. Each successful renewal gives Link another upward push.
 
 ## With Deku Nuts
 
